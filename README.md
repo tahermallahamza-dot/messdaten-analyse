@@ -165,3 +165,6 @@ Spalten / Columns / الأعمدة: `artikel`, `bestand`, `mindestbestand`, `pre
 **Deutsch:** Python (pandas-frei, Standardbibliothek und openpyxl), Unit-Tests mit unittest, GitHub Actions für automatische Tests. Vollständige Übersicht: [beispiele/README.md](beispiele/README.md).
 **English:** Python (standard library and openpyxl), unit tests with unittest, GitHub Actions for automated testing. Full overview: [beispiele/README.md](beispiele/README.md).
 **العربية:** Python (المكتبة القياسية وopenpyxl)، واختبارات وحدة باستخدام unittest، وGitHub Actions للاختبار التلقائي. التفاصيل الكاملة: [beispiele/README.md](beispiele/README.md).
+
+
+Änderungen / Changes / التغييرات: [CHANGELOG.md](CHANGELOG.md)
