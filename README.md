@@ -4,6 +4,14 @@ Ein kleines Python-Werkzeug für die Auswertung von Messreihen: Kennwerte, Histo
 A small Python command-line tool for evaluating measurement series: descriptive statistics, histogram and exponential reliability analysis from a CSV file.
 Ein kleines Python-Kommandozeilenwerkzeug zur Auswertung von Messreihen: Kennwerte, Histogramm und exponentielle Zuverlässigkeitsanalyse aus einer CSV-Datei.
 
+## Warum dieses Werkzeug? / Why this tool? / ليش هالأداة؟
+
+**Deutsch:** Messreihen und Bestandslisten werden oft von Hand in Excel ausgewertet. Die Skripte rechnen dieselben Kennwerte jedes Mal gleich, sind ohne externe Pakete lauffähig und lassen sich in Prüf- oder Wartungsabläufe einbauen.
+
+**English:** Measurement series and stock lists are often evaluated by hand in Excel. These scripts compute the same figures every time, run without external packages, and can be built into test or maintenance workflows.
+
+**العربية:** غالباً بنحسب سلاسل القياسات وقوائم المخزون يدوياً في Excel. هالسكربتات بتحسب نفس القيم بنفس الطريقة كل مرة، وبتشتغل بدون حزم خارجية، وبتتركب بسهولة بسير عمل الفحص أو الصيانة.
+
 ---
 
 ## Deutsch
