@@ -151,3 +151,17 @@ python inventur_auswertung.py beispiel_inventur.csv --nachbestellliste nachbeste
 ```
 
 Spalten / Columns / الأعمدة: `artikel`, `bestand`, `mindestbestand`, `preis` (optional / optional / اختياري).
+
+---
+
+## Beispiele und Kompetenzen / Examples and skills / الأمثلة والمهارات
+
+| Bereich / Area / المجال | Beispiel / Example / المثال |
+|---|---|
+| Messdaten / Measurement data / بيانات القياس | `analyse.py` (Kennwerte, Histogramm, Zuverlässigkeit) |
+| Inventur / Stock check / جرد المخزون | `inventur_auswertung.py`, `beispiele/inventur_excel/` (Excel-Bericht) |
+| Konstruktion / Design / التصميم الهندسي | `beispiele/biegespannung.py`, `beispiele/stueckliste/` (Stückliste) |
+
+**Deutsch:** Python (pandas-frei, Standardbibliothek und openpyxl), Unit-Tests mit unittest, GitHub Actions für automatische Tests. Vollständige Übersicht: [beispiele/README.md](beispiele/README.md).
+**English:** Python (standard library and openpyxl), unit tests with unittest, GitHub Actions for automated testing. Full overview: [beispiele/README.md](beispiele/README.md).
+**العربية:** Python (المكتبة القياسية وopenpyxl)، واختبارات وحدة باستخدام unittest، وGitHub Actions للاختبار التلقائي. التفاصيل الكاملة: [beispiele/README.md](beispiele/README.md).
