@@ -129,3 +129,17 @@ MTTF = 1000.0 h
 - الانحراف المعياري هو انحراف معياري للعينة (القسمة على n−1).
 - كثافة التكرار النسبي = التكرار النسبي ÷ عرض الفئة.
 - بيانات الأمثلة مولّدة صناعياً وللاختبار فقط.
+
+---
+
+## Zusatz: Inventur-Auswertung / Inventory check / فحص المخزون
+
+**Deutsch:** `inventur_auswertung.py` prüft eine Bestandsliste, findet Artikel unter dem Mindestbestand, berechnet den Lagerwert und schreibt optional eine Nachbestellliste.
+**English:** `inventur_auswertung.py` checks a stock list, finds items below minimum stock, calculates the inventory value and optionally writes a reorder list.
+**العربية:** السكربت `inventur_auswertung.py` يفحص قائمة المخزون، ويجد الأصناف تحت الحد الأدنى، ويحسب قيمة المخزون، ويكتب قائمة إعادة الطلب إذا طلبت.
+
+```bash
+python inventur_auswertung.py beispiel_inventur.csv --nachbestellliste nachbestellung.csv
+```
+
+Spalten / Columns / الأعمدة: `artikel`, `bestand`, `mindestbestand`, `preis` (optional / optional / اختياري).
