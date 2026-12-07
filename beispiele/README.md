@@ -7,3 +7,13 @@
 | [stueckliste/](stueckliste/) | Stückliste aus einer Teileliste mit Positionsnummern | `python3 -m unittest test_stueckliste` |
 
 Die Tests laufen automatisch bei jedem Push über GitHub Actions (`.github/workflows/tests.yml`).
+
+## Biegespannung im Detail / Bending stress in detail / إجهاد الانحناء بالتفصيل
+
+```bash
+python3 biegespannung.py --kraft 500 --laenge 200 --breite 20 --hoehe 10 --streckgrenze 355
+```
+
+Ausgabe / Output / المخرجات: `Biegespannung sigma_b = 300.00 MPa`, `Sicherheit gegen Fließen S = 1.18`
+
+Formeln / Formulas / المعادلات: M = F·L, W = b·h²/6, σ = M/W, S = R_p/σ.
