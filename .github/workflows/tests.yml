@@ -24,3 +24,8 @@ jobs:
       - name: Beispiel Stückliste
         run: python -m unittest -v test_stueckliste
         working-directory: beispiele/stueckliste
+      - name: Beispiel KI-Regression
+        run: |
+          pip install -r requirements.txt
+          python -m unittest -v test_drift_regression
+        working-directory: beispiele/ki_regression
