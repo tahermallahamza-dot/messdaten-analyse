@@ -29,3 +29,6 @@ jobs:
           pip install -r requirements.txt
           python -m unittest -v test_drift_regression
         working-directory: beispiele/ki_regression
+      - name: Beispiel parametrische Bauteile
+        run: python -m unittest -v test_bauteile
+        working-directory: beispiele/cad_parametrik
