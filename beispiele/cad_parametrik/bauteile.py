@@ -7,6 +7,8 @@ auch ohne CadQuery.
 
 import math
 
+EINGRIFFSWINKEL = math.radians(20)
+
 
 # ---------- Zahnrad (Formeln nach DIN 3960, Geradverzahnung) ----------
 
@@ -56,12 +58,59 @@ def welle_pruefen(abschnitte):
 
 # ---------- 3D-Modelle (CadQuery) ----------
 
+def zahnprofil_punkte(modul, zaehnezahl, schritte=8):
+    """Umrisspunkte (x, y) eines Stirnrads mit Evolventenflanken.
+
+    Vereinfachung: Unter dem Grundkreis verläuft die Flanke radial
+    bis zum Fußkreis (kein Trochoiden-Fuß).
+    """
+    zahnrad_masse(modul, zaehnezahl, 1.0)  # prüft die Eingaben
+    z = zaehnezahl
+    d = modul * z
+    rb = d / 2 * math.cos(EINGRIFFSWINKEL)
+    ra = d / 2 + modul
+    rf = d / 2 - 1.25 * modul
+    rs = max(rb, rf)
+
+    def t_von_r(r):
+        return math.sqrt((r / rb) ** 2 - 1)
+
+    def winkel_inv(r):
+        """Polarwinkel der Evolvente auf Radius r."""
+        t = t_von_r(r)
+        x = rb * (math.cos(t) + t * math.sin(t))
+        y = rb * (math.sin(t) - t * math.cos(t))
+        return math.atan2(y, x)
+
+    r_p = d / 2
+    winkel_p = winkel_inv(r_p)
+
+    def halber_winkel(r):
+        return math.pi / (2 * z) + winkel_p - winkel_inv(r)
+
+    radien = [rs + (ra - rs) * i / schritte for i in range(schritte + 1)]
+    if rf < rs:
+        radien = [rf] + radien  # radiales Stück unter dem Grundkreis
+    punkte = []
+    for k in range(z):
+        basis = 2 * math.pi * k / z
+        halb = [halber_winkel(max(r, rs)) for r in radien]
+        # rechte Flanke von Fuß zu Kopf
+        for r, h in zip(radien, halb):
+            a = basis - h
+            punkte.append((r * math.cos(a), r * math.sin(a)))
+        # linke Flanke von Kopf zu Fuß
+        for r, h in reversed(list(zip(radien, halb))):
+            a = basis + h
+            punkte.append((r * math.cos(a), r * math.sin(a)))
+    return punkte
+
+
 def erzeuge_zahnrad(modul, zaehnezahl, breite, bohrung_d):
-    """Einfaches Zahnrad-Modell: Grundkörper mit Kopfkreis und Bohrung.
-    Die Zahnform ist vereinfacht (Zylinder auf Teilkreis-Basis)."""
+    """Stirnrad mit Evolventenprofil, Bohrung in der Mitte."""
     import cadquery as cq
-    m = zahnrad_masse(modul, zaehnezahl, breite)
-    koerper = cq.Workplane("XY").circle(m["fusskreis_df"] / 2).extrude(breite)
+    punkte = zahnprofil_punkte(modul, zaehnezahl)
+    koerper = cq.Workplane("XY").polyline(punkte).close().extrude(breite)
     return koerper.faces(">Z").workplane().hole(bohrung_d)
 
 

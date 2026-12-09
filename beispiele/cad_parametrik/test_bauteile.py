@@ -39,3 +39,17 @@ class TestWelle(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestZahnprofil(unittest.TestCase):
+    def test_radien_fuss_und_kopf(self):
+        import math
+        from bauteile import zahnprofil_punkte
+        pts = zahnprofil_punkte(2, 20)
+        rs = [math.hypot(x, y) for x, y in pts]
+        self.assertAlmostEqual(min(rs), 17.5, places=6)   # Fußkreis = d - 2.5m, halbiert
+        self.assertAlmostEqual(max(rs), 22.0, places=6)   # Kopfkreis = d + 2m, halbiert
+
+    def test_anzahl_punkte(self):
+        from bauteile import zahnprofil_punkte
+        self.assertEqual(len(zahnprofil_punkte(2, 20, schritte=8)), 20 * 2 * (8 + 2))
